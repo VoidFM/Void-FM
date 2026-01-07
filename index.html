@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VoidFM — Live Radio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(180deg, #0b0012, #050008);
+  color: #f5f5f5;
+}
+
+/* HEADER */
+header {
+  background: rgba(8,0,14,0.9);
+  border-bottom: 1px solid rgba(200,120,255,0.12);
+}
+.nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 22px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #d38bff;
+}
+.nav a {
+  margin-left: 24px;
+  color: #ddd;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.nav a:hover { color: #fff; }
+
+/* HERO */
+.hero {
+  max-width: 1200px;
+  margin: 70px auto 0;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+}
+
+.hero-text h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.hero-text p {
+  opacity: 0.75;
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+/* PLAYER PANEL */
+.player-panel {
+  background: linear-gradient(160deg, #160020, #090011);
+  border-radius: 26px;
+  padding: 32px;
+  box-shadow: 0 40px 100px rgba(120,0,255,0.3);
+}
+
+.on-air {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #d38bff;
+  margin-bottom: 10px;
+}
+
+.track {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.meta {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-bottom: 18px;
+}
+
+/* CONTROLS */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.play-btn {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle, #d38bff, #8a2be2);
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  box-shadow: 0 0 35px rgba(211,139,255,0.8);
+}
+
+.volume {
+  flex: 1;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: #d38bff;
+}
+
+/* SECTIONS */
+section {
+  max-width: 1200px;
+  margin: 110px auto 0;
+  padding: 0 28px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  margin-bottom: 26px;
+  color: #d38bff;
+}
+
+/* STAFF */
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 26px;
+}
+.staff-card {
+  background: linear-gradient(145deg, #13001d, #080010);
+  padding: 24px;
+  border-radius: 20px;
+}
+
+/* FOOTER */
+footer {
+  margin-top: 140px;
+  padding: 50px 20px;
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">VoidFM</div>
+    <div>
+      <a href="#listen">Listen</a>
+      <a href="#staff">Staff</a>
+      <a href="https://discord.gg/ZHYRPaEEPm" target="_blank">Discord</a>
+    </div>
+  </div>
+</header>
+
+<main id="listen">
+
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Independent Radio. Worldwide.</h1>
+      <p>
+        VoidFM is a community-driven online radio station featuring live DJs,
+        curated shows, and nonstop music — broadcasting worldwide, 24/7.
+      </p>
+    </div>
+
+    <div class="player-panel">
+      <div class="on-air">ON AIR</div>
+      <div id="song" class="track">VoidFM Live Stream</div>
+
+      <div id="nowListening" class="meta">
+        You’re now listening to: —
+      </div>
+
+      <div id="listeners" class="meta">
+        Listeners: —
+      </div>
+
+      <div class="controls">
+        <button id="playBtn" class="play-btn">▶</button>
+        <div class="volume">
+          <input id="volume" type="range" min="0" max="1" step="0.01" value="0.7">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2 class="section-title">About VoidFM</h2>
+    <p>
+      VoidFM is built by DJs, for listeners — a place for underground,
+      independent, and community-driven radio without limits.
+    </p>
+  </section>
+
+  <section id="staff">
+    <h2 class="section-title">Station Staff</h2>
+    <div class="staff-grid">
+      <div class="staff-card"><strong>Hawnz</strong><br>Founder</div>
+      <div class="staff-card"><strong>N/A</strong><br>Board</div>
+      <div class="staff-card"><strong>N/A</strong><br>Host</div>
+      <div class="staff-card"><strong>N/A</strong><br>Broadcaster of the Week</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© VoidFM — Powered by Icecast</footer>
+
+<audio id="radio" src="http://voidfm.ddns.net:8000/stream" crossorigin="anonymous"></audio>
+
+<script>
+const radio = document.getElementById("radio");
+const playBtn = document.getElementById("playBtn");
+const volume = document.getElementById("volume");
+const nowListening = document.getElementById("nowListening");
+const listeners = document.getElementById("listeners");
+
+let playing = false;
+
+playBtn.onclick = async () => {
+  if (!playing) {
+    await radio.play();
+    playBtn.textContent = "⏸";
+    playing = true;
+  } else {
+    radio.pause();
+    playBtn.textContent = "▶";
+    playing = false;
+  }
+};
+
+volume.oninput = () => radio.volume = volume.value;
+
+async function updateNowPlaying() {
+  try {
+    const res = await fetch("http://voidfm.ddns.net:8000/status-json.xsl");
+    const data = await res.json();
+    const source = Array.isArray(data.icestats.source)
+      ? data.icestats.source[0]
+      : data.icestats.source;
+
+    if (source?.title)
+      nowListening.textContent = "You’re now listening to: " + source.title;
+
+    if (source?.listeners !== undefined)
+      listeners.textContent = "Listeners: " + source.listeners;
+
+  } catch {}
+}
+
+updateNowPlaying();
+setInterval(updateNowPlaying, 10000);
+</script>
+
+</body>
+</html>
